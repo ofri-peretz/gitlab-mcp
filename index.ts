@@ -15381,7 +15381,9 @@ async function startStreamableHTTPServer(): Promise<void> {
   };
 
   const sessionAuthTokensMatch = (left: AuthData, right: AuthData): boolean =>
-    left.header === right.header && left.token === right.token && left.apiUrl === right.apiUrl;
+    left.header === right.header &&
+    isConstantTimeSecretMatch(left.token, right.token) &&
+    left.apiUrl === right.apiUrl;
 
   /**
    * Store a session's credential and bind the session to the credential's owner
